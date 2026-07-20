@@ -1,28 +1,31 @@
 import { useSelector } from "react-redux";
+import QuoteCard from "./QuoteCard";
+
+import RemoveFromWishlist from "./RemoveFromWishButton";
 
 function WislistPage() {
 
     const wishlist = useSelector((state) => state.wishlist)
 
-    return(
-       <div>
-         <h1>Wishlist's Goes Here</h1>
+    return (
+        <div className="">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 p-6">
 
-        {
-            wishlist.map(wish => {
-                return (
-                    <div key={wish.id} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 p-6">
-                        <h1>
-                            {wish.quote}
-                        </h1>
-                        <h2>{wish.author}</h2>
-                    </div>
-                )                
-            })
-        }
-         
-       </div>
+                {
+                    wishlist.map(wish => {
+                        return (
+                            <QuoteCard
+                                key={wish.id}
+                                quote={wish}
+                                button={<RemoveFromWishlist quote={wish} />}
 
+                            />
+                        )
+                    })
+                }
+
+            </div>
+        </div>
 
     )
 }

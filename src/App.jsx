@@ -1,6 +1,6 @@
 import { Routes, Route, BrowserRouter } from "react-router-dom";
 
-import QuotesPage from "./components/QuotePage";
+import QuotesPage from "./components/QuotesPage";
 import WislistPage from "./components/WishlistPage";
 import Header from "./components/Header";
 

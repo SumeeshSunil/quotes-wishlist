@@ -3,6 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { setQuotes } from "../store/quotesSlice";
 import QuoteCard from "./QuoteCard";
+import AddToWishButton from "./AddToWishButton";
 
 function QuotesPage() {
 
@@ -19,7 +20,12 @@ function QuotesPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 p-6">
             {
                 quotes.map(q => (
-                    <QuoteCard key={q.id} quote={q} />
+                    <QuoteCard
+                        key={q.id} quote={q}
+                        button={<AddToWishButton
+                            quote={q} />} >
+                    </QuoteCard>
+
                 ))
             }
         </div>
