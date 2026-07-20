@@ -5,8 +5,6 @@ const quotesSlice = createSlice({
     name: "quotes",
     initialState: { 
         quotes: [],
-        loading: false,
-        error: null
      },
      reducers: {
 

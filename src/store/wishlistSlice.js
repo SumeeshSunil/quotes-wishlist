@@ -6,10 +6,10 @@ const wishlistSlice = createSlice({
     initialState: [],
     reducers: {
         addToWishlist: (state, action) => {
-            
+
             const exists = state.find(item => item.id === action.payload.id)
-            
-            if(exists){
+
+            if (exists) {
                 alert("Wish already in the List!!")
                 return
             }
@@ -22,6 +22,6 @@ const wishlistSlice = createSlice({
     }
 })
 
-export const {addToWishlist, removeFromWishlist} = wishlistSlice.actions
+export const { addToWishlist, removeFromWishlist } = wishlistSlice.actions
 
 export default wishlistSlice.reducer
