@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { setQuotes } from "../store/quotesSlice";
 import QuoteCard from "./QuoteCard";
 import AddToWishButton from "./AddToWishButton";
+import { fetchQuotes } from "../api/quotesFetchApi";
 
 function QuotesPage() {
 
@@ -11,9 +12,8 @@ function QuotesPage() {
     const quotes = useSelector((state) => state.quotes.quotes)
 
     useEffect(() => {
-        fetch('https://dummyjson.com/quotes')
-            .then(res => res.json())
-            .then(data => dispatch(setQuotes(data.quotes)))
+        fetchQuotes()
+            .then(data => dispatch(setQuotes(data)))
     }, [])
 
     return (
